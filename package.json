@@ -1,0 +1,16 @@
+{
+  "name": "stlviewer",
+  "version": "1.0.0",
+  "description": "Installable web app for previewing STL files; registers as the .stl file handler.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "icons": "node tools/make-icons.js",
+    "samples": "node tools/make-samples.js"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.186.1"
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STL Viewer</title>
+  <meta name="description" content="Preview STL 3D model files in your browser. Installable, works offline, opens .stl files on double click.">
+  <meta name="theme-color" content="#14171c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="icons/icon.svg" alt="" width="24" height="24"> STL Viewer</div>
+    <div class="actions">
+      <button id="openBtn" class="primary" type="button">Open STL…</button>
+      <button id="installBtn" type="button" hidden>Install app</button>
+      <button id="assocBtn" type="button">File association</button>
+      <input id="fileInput" type="file" accept=".stl,model/stl,application/sla" multiple hidden>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="stage" class="stage">
+      <canvas id="canvas"></canvas>
+      <div id="empty" class="empty">
+        <div>
+          <h2>Drop an STL file here</h2>
+          <p>or click <b>Open STL…</b>. Binary and ASCII STL are supported.</p>
+        </div>
+      </div>
+      <div id="loading" class="loading" hidden>Loading…</div>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+      <div id="dropOverlay" class="drop-overlay" hidden>Drop to open</div>
+    </section>
+
+    <aside class="panel">
+      <section>
+        <h3>Files</h3>
+        <ul id="fileList" class="file-list"></ul>
+        <p id="fileListEmpty" class="muted">No files open.</p>
+      </section>
+
+      <section>
+        <h3>Model</h3>
+        <dl id="info" class="info"><dt>—</dt><dd></dd></dl>
+      </section>
+
+      <section>
+        <h3>Display</h3>
+        <label class="row"><span>Color</span><input id="colorInput" type="color" value="#6aa9ff"></label>
+        <label class="row"><span>Wireframe</span><input id="wireframeInput" type="checkbox"></label>
+        <label class="row"><span>Edges</span><input id="edgesInput" type="checkbox"></label>
+        <label class="row"><span>Grid</span><input id="gridInput" type="checkbox" checked></label>
+        <label class="row"><span>Axes</span><input id="axesInput" type="checkbox"></label>
+        <label class="row"><span>Auto-rotate</span><input id="rotateInput" type="checkbox"></label>
+        <label class="row"><span>Background</span>
+          <select id="bgInput">
+            <option value="dark" selected>Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <h3>View</h3>
+        <div class="btn-grid">
+          <button type="button" data-view="iso">Iso</button>
+          <button type="button" data-view="top">Top</button>
+          <button type="button" data-view="front">Front</button>
+          <button type="button" data-view="right">Right</button>
+          <button type="button" id="fitBtn">Fit</button>
+          <button type="button" id="shotBtn">Save PNG</button>
+        </div>
+        <p class="muted small">Left drag: rotate · Right drag / two fingers: pan · Wheel / pinch: zoom</p>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="assocDialog">
+    <form method="dialog">
+      <h2>Open .stl files on double click</h2>
+      <ul id="assocStatus" class="status"></ul>
+      <ol class="steps">
+        <li>Install this app (<b>Install app</b> button, or the install icon in the browser address bar).</li>
+        <li>Chrome / Edge ask once whether <code>.stl</code> files should open with STL Viewer — choose <b>Allow</b> and tick <b>Always</b>. You can also right-click any <code>.stl</code> file → <i>Open with</i> → <b>STL Viewer</b>.</li>
+        <li>Double-click an <code>.stl</code> file. It opens straight in the viewer.</li>
+      </ol>
+      <p class="muted small">File handling is supported by Chromium-based browsers (Chrome, Edge, Opera) on Windows, macOS, Linux and ChromeOS, and requires HTTPS or <code>localhost</code>. Firefox and Safari can still open files via the button or drag &amp; drop.</p>
+      <div class="dialog-actions">
+        <button id="installBtn2" type="button" hidden>Install app</button>
+        <button class="primary" value="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
